@@ -1,7 +1,10 @@
 
+-- Assignement 2:
 -- 1. Student Database – DDL, DML and Constraints
--- Create a database named college. Create a table student with the following columns: student_id, student_name, age, email, department and phone. 
--- Apply PRIMARY KEY, NOT NULL, UNIQUE and CHECK constraints. Insert 5 student records and update one student's department.
+-- Create a database named college. 
+-- Create a table student with the following columns: student_id, student_name, age, email, department and phone. 
+-- Apply PRIMARY KEY, NOT NULL, UNIQUE and CHECK constraints. 
+-- Insert 5 student records and update one student's department.
 
 create database college;
 
@@ -13,7 +16,7 @@ student_name varchar(100) not null,
 age int check (age>=18), 
 email varchar(200) unique,
 department varchar(100) default "not assigned",
-phone bigint unique
+phone varchar(15) unique
 );
 
 insert into student (student_id, student_name, age, email, department, phone) 
@@ -43,7 +46,7 @@ create table employee(
 emp_id int primary key, 
 emp_name varchar(100) not null, 
 salary int check (salary>=18000), 
-joining_date date unique,
+joining_date date,
 city varchar(100) not null
 );
 
@@ -56,19 +59,20 @@ values (201, "pooja",24000,"2026-12-04","chennai"),
        (204, "kumar",19000,"2026-12-13","selam"),
        (205, "abi",24000,"2026-12-10","karur");
        
-       update employee
-       set salary = 30000
-       where emp_id = 203;
+update employee
+set salary = 30000
+where emp_id = 203;
        
-       delete from employee;
+delete from employee
+where emp_id = 205;
        
-       alter table employee add column experience int; 
+alter table employee add column experience int; 
        
-       alter table employee modify column salary float;
+alter table employee modify column salary float;
        
 -- 3. Product Database – DQL
--- Create a product table with product_id, product_name, price, quantity and category. Insert 5 records and write SELECT queries to:
-
+-- Create a product table with product_id, product_name, price, quantity and category. 
+-- Insert 5 records and write SELECT queries to:
 -- * Display all products.
 -- * Display products with price greater than 1000.
 -- * Display products belonging to a particular category.
@@ -76,9 +80,7 @@ values (201, "pooja",24000,"2026-12-04","chennai"),
 -- * Sort products by price in descending order.// optional
 
 create database productdb;
-
 use productdb;
-
 create table product(
 product_id int primary key, 
 product_name varchar(100) not null, 
@@ -94,17 +96,18 @@ values (101, "laptop", 24000, 10, "electronics"),
        (104, "cooker", 19000, 5, "Vessels"),
        (105, "facewash", 1500, 3, "skincare");
        
-	   select * from product;
+select * from product;
     
-       select * from product 
-       where price>1000;
+select * from product 
+where price>1000;
        
-       select * from product where category = "electronics";
+select * from product 
+where category = "electronics";
        
-       select * from product 
-       where price between 1500 and 20000;
+select * from product 
+where price between 1500 and 20000;
        
-       select * from product order by price desc;
+select * from product order by price desc;
        
 -- 4. Bank Database – DCL and TCL
 -- Create an account table with account_id, account_holder, balance and branch. Perform the following operations:
@@ -118,16 +121,13 @@ values (101, "laptop", 24000, 10, "electronics"),
 -- * Commit the transaction.
 
 create database bankdb;
-
 use bankdb;
-
 create table account(
 account_id int primary key, 
 account_holder varchar(200), 
 balance int,
 branch varchar(50)
 );
-
 select * from account;
 
 grant select, insert on account to "shalinisiva";
@@ -135,6 +135,7 @@ grant select, insert on account to "shalinisiva";
 revoke insert on account from "shalinisiva";
 
 use bankdb;
+
 start transaction;
 insert into account (account_id, account_holder, balance, branch) value (112, "keerthi", 40000, "salem");
 savepoint insert1;
@@ -148,7 +149,8 @@ rollback to insert1;
 commit;
 
 -- 5. Hospital Database – All SQL Commands and Constraints:
--- Create a database named hospital. Create a patient table with patient_id, patient_name, age, email, doctor_id and fees.
+-- Create a database named hospital. 
+-- Create a patient table with patient_id, patient_name, age, email, doctor_id and fees.
 -- Apply the following constraints:
 -- * PRIMARY KEY
 -- * NOT NULL
@@ -157,15 +159,13 @@ commit;
 -- * DEFAULT
 
 create database hospital;
-
 use hospital;
-
 create table patient(
 patient_id int primary key, 
 patient_name varchar(100) not null, 
 age int check (age>=18), 
 email varchar(200) unique, 
-doctor_id int default ("doctor id not assigned"),
+doctor_id int default 0,
 fees int 
 );
 

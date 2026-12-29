@@ -1,8 +1,7 @@
 
+-- Assignment 1:
 -- 1. CREATE: Create a table named Student with columns id, name, age, department and city: 
-
 use mysqllearning;
-
 create table student(
 id tinyint,
 `name` varchar(50),
